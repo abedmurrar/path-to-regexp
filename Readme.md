@@ -8,6 +8,24 @@
 [![Build coverage][coverage-image]][coverage-url]
 [![License][license-image]][license-url]
 
+## This fork
+
+This is [abedmurrar/path-to-regexp](https://github.com/abedmurrar/path-to-regexp),
+a fork of [pillarjs/path-to-regexp](https://github.com/pillarjs/path-to-regexp)
+used by [abedmurrar/express](https://github.com/abedmurrar/express). The `8.x`
+branch gives exactly the results path-to-regexp 8.4.2 gives, for every path,
+option and input, throws the same errors, and reads options and calls the
+functions given as options in the same order (a property test checks it
+against the npm package). It differs only in how it is built:
+
+- 8.4.2's TypeScript under strict compiler settings, compiled to CommonJS
+- Node.js 22 or newer
+- tests on `node:test`, with 100% coverage, and a benchmark against 8.4.2
+
+It has no dependencies. `master` mirrors upstream, where 9.x is.
+
+It is not published to npm: abedmurrar/express vendors it.
+
 ## Installation
 
 ```
