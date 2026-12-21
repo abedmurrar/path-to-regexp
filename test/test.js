@@ -7,13 +7,22 @@
 // the message; results with deepStrictEqual, which checks prototypes and
 // undefined properties, where toEqual() doesn't. match()'s `params` has no
 // prototype, so that is asserted on its own and the contents are compared as
-// a plain object.
+// a plain object. 8.4.2's cases write a parameter that doesn't match as
+// `name: undefined`, which toEqual() takes as absent: those keys are taken
+// out of the expected value, and the result must not have them.
 
 const assert = require('node:assert')
 const path = require('node:path')
 const { describe, it } = require('node:test')
 const { parse, compile, match, stringify, pathToRegexp, TokenData, PathError } = require('..')
 const { PARSER_TESTS, COMPILE_TESTS, MATCH_TESTS, STRINGIFY_TESTS } = require('./cases.js')
+
+// a match expectation without its `undefined` params
+function withoutUndefined(expected) {
+  if (!expected) return expected
+  const params = Object.fromEntries(Object.entries(expected.params).filter(([, v]) => v !== undefined))
+  return { ...expected, params }
+}
 
 /**
  * Dynamically generate the entire test suite.
@@ -237,7 +246,7 @@ describe('path-to-regexp', () => {
             return
           }
           assert.strictEqual(Object.getPrototypeOf(result.params), null)
-          assert.deepStrictEqual({ path: result.path, params: { ...result.params } }, expected)
+          assert.deepStrictEqual({ path: result.path, params: { ...result.params } }, withoutUndefined(expected))
         })
       }
     })

@@ -33,7 +33,9 @@ function check(property) {
 }
 
 // a value as plain data: TokenData and errors by their class and own
-// properties, objects without a prototype marked as such
+// properties, objects without a prototype marked as such. Of an error's
+// `stack`, only the first line (name and message): the rest names each
+// module's file
 function describeValue(v) {
   if (typeof v === 'function') return ['function', v.name, v.length]
   if (v instanceof RegExp) return ['RegExp', v.source, v.flags]
@@ -42,7 +44,10 @@ function describeValue(v) {
     const proto = Object.getPrototypeOf(v)
     return {
       class: proto === null ? null : proto.constructor.name,
-      own: Reflect.ownKeys(v).map((k) => [String(k), describeValue(v[k])])
+      own: Reflect.ownKeys(v).map((k) => [
+        String(k),
+        k === 'stack' && v instanceof Error ? String(v[k]).split('\n')[0] : describeValue(v[k])
+      ])
     }
   }
   return v
