@@ -1,3 +1,28 @@
+# 8.4.3-fork.0 / unreleased
+
+- Fork of path-to-regexp 8.4.2 (pillarjs/path-to-regexp, by Blake Embrey and
+  contributors) at abedmurrar/path-to-regexp, with the same results, the
+  same errors, the same option reads and the same calls to the given
+  functions
+- Strict TypeScript in `src/` (8.4.2's own, already TypeScript), compiled by
+  tsc to CommonJS `index.js` at the package root instead of `dist/`, with
+  8.4.2's `__esModule` marker and export order. `index.d.ts` is 8.4.2's own
+  `dist/index.d.ts`
+- Type-only changes for `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes` and `erasableSyntaxOnly`: casts where the code
+  already knows the value is there, and `TokenData` and `PathError` assign
+  their properties in the constructor where 8.4.2 uses parameter
+  properties. Compiled for ES2024 instead of ES2015, so `next?.type` stays as
+  written; apart from that and comments, `index.js` is 8.4.2's
+- Requires Node.js 22 or newer
+- Tests: 8.4.2's vitest specs (the cases, the errors and the ReDoS check with
+  recheck) on `node:test`, with stricter assertions, plus a property test
+  against path-to-regexp 8.4.2
+- CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, lint,
+  types, and a tinybench benchmark against 8.4.2
+- Tooling: Biome, TypeScript 7; `@borderless/ts-scripts`, vitest,
+  size-limit, and the CodeQL and Scorecard workflows are gone
+
 # Moved to [GitHub Releases](https://github.com/pillarjs/path-to-regexp/releases)
 
 ## 3.0.0 / 2019-01-13
