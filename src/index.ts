@@ -567,7 +567,7 @@ function toRegExpSource(
       continue
     }
 
-    throw new TypeError(`Unknown token type: ${(token as any).type}`)
+    throw new TypeError(`Unknown token type: ${(token as { type: string }).type}`)
   }
 
   return result
@@ -614,7 +614,7 @@ function stringifyTokens(tokens: Token[], index: number): string {
       continue
     }
 
-    throw new TypeError(`Unknown token type: ${(token as any).type}`)
+    throw new TypeError(`Unknown token type: ${(token as { type: string }).type}`)
   }
 
   return value
