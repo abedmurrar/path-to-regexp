@@ -288,6 +288,30 @@ describe('pathToRegexp(path, options)', () => {
       })
     )
   })
+
+  // The generated paths rarely reach these two edges.
+  it('allows 256 path combinations and no more, as 8.4.2 does', () => {
+    check(
+      fc.property(fc.integer({ min: 6, max: 9 }), fc.array(pathString, { maxLength: 2 }), (groups, more) => {
+        const path = '{/x}'.repeat(groups)
+        same((m) => m.pathToRegexp(path))
+        same((m) => m.pathToRegexp([path, ...more]))
+        same((m) => m.pathToRegexp([...more, path]))
+      })
+    )
+  })
+
+  it('gives 8.4.2 regular expressions for a delimiter split across groups', () => {
+    const half = fc.constantFrom('/', '.', '-')
+    check(
+      fc.property(half, half, fc.constantFrom(':b', '*b', ':b*c'), optionsSpec, (x, y, last, spec) => {
+        // the text before `last` is `x` + `y`, the delimiter, from two tokens
+        for (const path of [`/:a{${x}}${y}${last}`, `/*a{${x}}${y}${last}`, `/:a{${x}}{${y}}${last}`]) {
+          same((m, log) => m.pathToRegexp(path, makeOptions({ ...spec, delimiter: x + y }, log)))
+        }
+      })
+    )
+  })
 })
 
 describe('match(path, options)', () => {
@@ -335,6 +359,20 @@ describe('compile(path, options)', () => {
       fc.property(tokenList, params, optionsSpec, (tokens, data, spec) => {
         same((m, log) => m.compile(new m.TokenData(copyTokens(tokens)), makeOptions(spec, log))(data))
       })
+    )
+  })
+
+  // The generated parameters rarely give a wildcard several segments.
+  it("joins a wildcard's segments as 8.4.2 does", () => {
+    check(
+      fc.property(
+        fc.constantFrom('/*path', '*path', '{/*path}', '/a/*path.:ext', '/*path/:ext'),
+        fc.array(fc.constantFrom('a', 'b c', '', '/', '.', '-', 'é'), { minLength: 1, maxLength: 4 }),
+        optionsSpec,
+        (path, segments, spec) => {
+          same((m, log) => m.compile(path, makeOptions(spec, log))({ path: segments, ext: 'x' }))
+        }
+      )
     )
   })
 })
