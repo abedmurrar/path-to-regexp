@@ -1,3 +1,27 @@
+# 9.0.2-fork.0 / unreleased
+
+- Fork of path-to-regexp 9.0.1 (pillarjs/path-to-regexp, by Blake Embrey and
+  contributors) at abedmurrar/path-to-regexp, with the same results, the
+  same errors, the same option reads and the same calls to the given
+  functions. The `8.x` branch is the same for 8.4.2
+- Strict TypeScript in `src/` (9.0.1's own, already TypeScript), compiled by
+  tsc to CommonJS `index.js` at the package root, where npm's 9.0.1 is ESM
+  only in `dist/`. The exports are 9.0.1's names, with CommonJS's
+  `__esModule` marker. `index.d.ts` is 9.0.1's own `dist/index.d.ts`
+- Type-only changes for `noUncheckedIndexedAccess`,
+  `exactOptionalPropertyTypes` and `erasableSyntaxOnly`: casts where the code
+  already knows the value is there, `PathError` assigning `originalPath` in
+  its constructor where 9.0.1 uses a parameter property, and an explicit
+  `return undefined` at the end of `textRemaining()`
+- Requires Node.js 22 or newer
+- Tests: 9.0.1's vitest specs (the cases, the errors and the ReDoS check with
+  recheck) on `node:test`, with stricter assertions, plus a property test
+  against path-to-regexp 9.0.1
+- CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, lint,
+  types, and a tinybench benchmark against 9.0.1
+- Tooling: Biome, TypeScript 7; vitest, the release workflow, and the CodeQL
+  and Scorecard workflows are gone
+
 # Moved to [GitHub Releases](https://github.com/pillarjs/path-to-regexp/releases)
 
 ## 3.0.0 / 2019-01-13

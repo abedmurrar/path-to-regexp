@@ -1,6 +1,6 @@
 {
   "name": "path-to-regexp",
-  "version": "9.0.1",
+  "version": "9.0.2-fork.0",
   "description": "Express style path to RegExp utility",
   "keywords": [
     "express",
@@ -8,58 +8,37 @@
     "route",
     "routing"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/pillarjs/path-to-regexp.git"
-  },
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/express"
-  },
+  "repository": "abedmurrar/path-to-regexp",
   "license": "MIT",
-  "type": "module",
-  "exports": "./dist/index.js",
-  "main": "dist/index.js",
-  "typings": "dist/index.d.ts",
+  "type": "commonjs",
+  "exports": "./index.js",
+  "main": "index.js",
+  "types": "index.d.ts",
   "files": [
-    "dist/"
+    "LICENSE",
+    "History.md",
+    "Readme.md",
+    "index.js",
+    "index.d.ts"
   ],
+  "engines": {
+    "node": ">= 22"
+  },
   "scripts": {
-    "bench": "vitest bench",
-    "build": "ts-scripts build",
-    "format": "ts-scripts format",
-    "lint": "ts-scripts lint",
-    "prepare": "ts-scripts install && npm run build",
-    "size": "size-limit",
-    "specs": "ts-scripts specs",
-    "test": "ts-scripts test && npm run size"
+    "build": "tsc -p tsconfig.json",
+    "bench": "npm run build && node benchmark/index.js",
+    "lint": "biome ci .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/test.js test/property.js test/redos.js",
+    "test-ci": "npm run build && node --test --experimental-test-coverage --test-coverage-include=index.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/test.js test/property.js test/redos.js"
   },
   "devDependencies": {
-    "@borderless/ts-scripts": "^0.15.0",
-    "@size-limit/preset-small-lib": "^14.2.0",
-    "@types/node": "^26.6.5",
-    "@types/semver": "^7.8.0",
-    "@vitest/coverage-v8": "^5.0.5",
+    "@biomejs/biome": "2.6.7",
+    "@types/node": "^22.20.5",
+    "fast-check": "^4.10.2",
+    "path-to-regexp-9.0.1": "npm:path-to-regexp@9.0.1",
     "recheck": "^4.5.0",
-    "size-limit": "^14.2.0",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "size-limit": [
-    {
-      "path": "dist/index.js",
-      "limit": "2 kB"
-    }
-  ],
-  "ts-scripts": {
-    "dist": [
-      "dist"
-    ],
-    "project": [
-      "tsconfig.build.json"
-    ]
+    "tinybench": "^5.1.0",
+    "typescript": "^7.0.2"
   }
 }
