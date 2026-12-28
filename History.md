@@ -14,6 +14,10 @@
   their properties in the constructor where 8.4.2 uses parameter
   properties. Compiled for ES2024 instead of ES2015, so `next?.type` stays as
   written; apart from that and comments, `index.js` is 8.4.2's
+- `match()` stores a parameter under V8's shared copy of its name, taken once
+  per path, where 8.4.2 uses the string its parser joined letter by letter.
+  V8 could miss its property cache on every call with that one. The results
+  are the same
 - Requires Node.js 22 or newer
 - Tests: 8.4.2's vitest specs (the cases, the errors and the ReDoS check with
   recheck) on `node:test`, with stricter assertions, plus a property test
