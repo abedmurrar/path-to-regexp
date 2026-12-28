@@ -13,6 +13,10 @@
   already knows the value is there, `PathError` assigning `originalPath` in
   its constructor where 9.0.1 uses a parameter property, and an explicit
   `return undefined` at the end of `textRemaining()`
+- `match()` stores a parameter under V8's shared copy of its name, taken once
+  per path, where 9.0.1 uses the string its parser joined letter by letter.
+  V8 could miss its property cache on every call with that one. The results
+  are the same
 - Requires Node.js 22 or newer
 - Tests: 9.0.1's vitest specs (the cases, the errors and the ReDoS check with
   recheck) on `node:test`, with stricter assertions, plus a property test
